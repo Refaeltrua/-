@@ -1,40 +1,114 @@
-
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>טרנספוזיציה לאקורדים</title>
+<title>ממיר אקורדים</title>
 <style>
-  body { font-family: Arial; padding: 20px; background: #f2f2f2; }
-  input, select, button { font-size: 18px; padding: 10px; width: 100%; margin-top: 10px; }
-  #result { margin-top: 20px; font-size: 22px; font-weight: bold; }
+  body {
+    font-family: 'Arial', sans-serif;
+    background: #f7f9fc;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+  }
+
+  .container {
+    max-width: 420px;
+    margin: auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: #2a2a2a;
+  }
+
+  label {
+    font-size: 16px;
+    margin-top: 15px;
+    display: block;
+    font-weight: 600;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 10px;
+    border: 1px solid #d0d7e2;
+    font-size: 17px;
+    background: #fdfdfd;
+    transition: 0.2s;
+  }
+
+  input:focus, select:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 6px rgba(74,144,226,0.3);
+    outline: none;
+  }
+
+  button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:hover {
+    background: #3b7ac2;
+  }
+
+  #result {
+    margin-top: 25px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    color: #1a1a1a;
+    padding: 12px;
+    background: #eef4ff;
+    border-radius: 12px;
+  }
 </style>
 </head>
 <body>
 
-<h2>טרנספוזיציה לאקורדים 🎵</h2>
+<div class="container">
+  <h2>🎵 ממיר אקורדים — מודרני</h2>
 
-<label>הכנס אקורדים:</label>
-<input id="chords" placeholder="לדוגמה: C Am F G">
+  <label>הכנס אקורדים:</label>
+  <input id="chords" placeholder="לדוגמה: C Am F G">
 
-<label>שינוי טון (חצאי טונים):</label>
-<select id="steps">
-  <option value="-5">-5</option>
-  <option value="-4">-4</option>
-  <option value="-3">-3</option>
-  <option value="-2">-2</option>
-  <option value="-1">-1</option>
-  <option value="0" selected>0</option>
-  <option value="1">+1</option>
-  <option value="2">+2</option>
-  <option value="3">+3</option>
-  <option value="4">+4</option>
-  <option value="5">+5</option>
-</select>
+  <label>שינוי טון (חצאי טונים):</label>
+  <select id="steps">
+    <option value="-5">-5</option>
+    <option value="-4">-4</option>
+    <option value="-3">-3</option>
+    <option value="-2">-2</option>
+    <option value="-1">-1</option>
+    <option value="0" selected>0</option>
+    <option value="1">+1</option>
+    <option value="2">+2</option>
+    <option value="3">+3</option>
+    <option value="4">+4</option>
+    <option value="5">+5</option>
+  </select>
 
-<button onclick="transpose()">בצע טרנספוזיציה</button>
+  <button onclick="transpose()">בצע טרנספוזיציה</button>
 
-<div id="result"></div>
+  <div id="result"></div>
+</div>
 
 <script>
 const NOTES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
