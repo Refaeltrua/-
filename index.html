@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>טרנספוזיציה לאקורדים</title>
+<style>
+  body { font-family: Arial; padding: 20px; background: #f2f2f2; }
+  input, select, button { font-size: 18px; padding: 10px; width: 100%; margin-top: 10px; }
+  #result { margin-top: 20px; font-size: 22px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>טרנספוזיציה לאקורדים 🎵</h2>
+
+<label>הכנס אקורדים:</label>
+<input id="chords" placeholder="לדוגמה: C Am F G">
+
+<label>שינוי טון (חצאי טונים):</label>
+<select id="steps">
+  <option value="-5">-5</option>
+  <option value="-4">-4</option>
+  <option value="-3">-3</option>
+  <option value="-2">-2</option>
+  <option value="-1">-1</option>
+  <option value="0" selected>0</option>
+  <option value="1">+1</option>
+  <option value="2">+2</option>
+  <option value="3">+3</option>
+  <option value="4">+4</option>
+  <option value="5">+5</option>
+</select>
+
+<button onclick="transpose()">בצע טרנספוזיציה</button>
+
+<div id="result"></div>
+
+<script>
+const NOTES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const FLAT_MAP = { "Db":"C#", "Eb":"D#", "Gb":"F#", "Ab":"G#", "Bb":"A#" };
+
+function getRoot(chord){
+  if(chord.length > 1 && (chord[1] === "#" || chord[1] === "b"))
+    return chord.slice(0,2);
+  return chord[0];
+}
+
+function normalize(note){
+  return FLAT_MAP[note] || note;
+}
+
+function transposeNote(note, steps){
+  const n = normalize(note);
+  const i = NOTES.indexOf(n);
+  let ni = (i + steps) % NOTES.length;
+  if(ni < 0) ni += NOTES.length;
+  return NOTES[ni];
+}
+
+function transposeChord(chord, steps){
+  const root = getRoot(chord);
+  const rest = chord.slice(root.length);
+  return transposeNote(root, steps) + rest;
+}
+
+function transpose(){
+  const chords = document.getElementById("chords").value.trim().split(/\s+/);
+  const steps = parseInt(document.getElementById("steps").value);
+  const result = chords.map(c => transposeChord(c, steps)).join(" ");
+  document.getElementById("result").innerText = "תוצאה: " + result;
+}
+</script>
+
+</body>
+</html>
